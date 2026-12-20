@@ -154,7 +154,7 @@ export default function Sidebar({ githubOwner, githubRepo }: SidebarProps) {
           </div>
           <div className="mt-2 pt-3 border-t border-slate-800/60">
             <p className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold mb-1">Developed By</p>
-            <a href="https://tinobritty.me" target="_blank" rel="noopener noreferrer" className="block text-brand-400 hover:text-brand-300 transition-colors font-medium text-sm">
+            <a href="https://tinobritty.in" target="_blank" rel="noopener noreferrer" className="block text-brand-400 hover:text-brand-300 transition-colors font-medium text-sm">
               Tino Britty J
             </a>
             <p className="text-xs text-slate-500 mt-0.5">Placement Representative</p>
