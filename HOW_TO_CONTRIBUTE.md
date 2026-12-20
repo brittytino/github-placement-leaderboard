@@ -16,7 +16,7 @@ The "Placement Readiness" repository belongs to your placement representative. Y
 
 ### 1. Fork the repo
 
-1. Open a browser and go to: `https://github.com/brittytino/placement-readiness`
+1. Open a browser and go to: `https://github.com/brittytino/github-placement-leaderboard`
 2. In the top-right corner of the page, click the **"Fork"** button. (It looks like a split arrow with a number next to it.).....
 3. On the next page, leave all defaults as-is and click **"Create fork"**.
 4. GitHub will take you to `https://github.com/YOUR-USERNAME/placement-readiness`. This is now YOUR copy.
@@ -96,7 +96,7 @@ git push origin main
 2. You should see a banner saying **"This branch is 1 commit ahead of brittytino:main"** with a **"Contribute"** button. Click it.
 3. Click **"Open pull request"**.
 4. Make sure the settings at the top say:
-   - **base repository:** `brittytino/placement-readiness`
+   - **base repository:** `brittytino/github-placement-leaderboard`
    - **base:** `main`
    - **compare:** `main`
 5. Give your PR a title like `2026-07-11: 25mx301 submission` and click **"Create pull request"**.
@@ -134,7 +134,7 @@ Done! The automatic check will run immediately. If it passes (green tick), your 
 
 ### I forgot to fork before cloning
 
-**Symptom:** You cloned `brittytino/placement-readiness` directly instead of your fork.
+**Symptom:** You cloned `brittytino/github-placement-leaderboard` directly instead of your fork.
 
 **Fix:**
 1. Fork the repo on GitHub (Step 1 above)
@@ -148,7 +148,7 @@ git push origin main
 
 ### I opened a PR against the wrong branch
 
-**Symptom:** Your PR shows the base as something other than `brittytino/placement-readiness` → `main`.
+**Symptom:** Your PR shows the base as something other than `brittytino/github-placement-leaderboard` → `main`.
 
 **Fix:** Close the PR (click "Close pull request" at the bottom). Open a new one with the correct settings.
 
@@ -159,7 +159,7 @@ git push origin main
 **Symptom:** `git push` says "rejected" or "Permission denied".
 
 **Possible causes:**
-- You're pushing to `brittytino/placement-readiness` directly (you don't have permission). Make sure your remote URL points to YOUR fork: `https://github.com/YOUR-USERNAME/placement-readiness.git`
+- You're pushing to `brittytino/github-placement-leaderboard` directly (you don't have permission). Make sure your remote URL points to YOUR fork: `https://github.com/YOUR-USERNAME/placement-readiness.git`
 - You're not logged in. Run `git config user.email "you@example.com"` and `git config user.name "Your Name"`.
 - GitHub now requires a token instead of a password. Create a Personal Access Token at https://github.com/settings/tokens and use it as your password when prompted.
 

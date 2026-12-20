@@ -94,7 +94,7 @@ export default async function HowToContributePage() {
 
               <h2 className="text-xl font-bold text-white">Step 1: Fork the Repository</h2>
               <p>
-                Go to <strong>https://github.com/brittytino/placement-readiness</strong>.
+                Go to <strong>https://github.com/brittytino/github-placement-leaderboard</strong>.
                 Click the <strong>&quot;Fork&quot;</strong> button in the top-right corner of the page.
                 This creates your own personal copy of the repo under your GitHub account.
                 You&apos;ll work entirely in your fork — you will never push directly to the main repo.
@@ -118,7 +118,7 @@ export default async function HowToContributePage() {
               <ol className="list-decimal list-inside space-y-1">
                 <li>Go to your fork on GitHub</li>
                 <li>Click the green &quot;Compare &amp; pull request&quot; button that appears</li>
-                <li>Make sure the base repo is <strong>brittytino/placement-readiness</strong> and base branch is <strong>main</strong></li>
+                <li>Make sure the base repo is <strong>brittytino/github-placement-leaderboard</strong> and base branch is <strong>main</strong></li>
                 <li>Click &quot;Create pull request&quot;</li>
               </ol>
 
