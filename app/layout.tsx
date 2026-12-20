@@ -112,7 +112,7 @@ export default function RootLayout({
               </p>
               <p className="mt-2 text-slate-600">Scores refresh every 60 seconds · No login required</p>
               <p className="mt-3 text-slate-500">
-                Developed by <a href="https://tinobritty.me" target="_blank" rel="noopener noreferrer" className="text-brand-400 hover:text-brand-300 transition-colors font-medium">Tino Britty J</a><br/>(Placement Representative)
+                Developed by <a href="https://tinobritty.in" target="_blank" rel="noopener noreferrer" className="text-brand-400 hover:text-brand-300 transition-colors font-medium">Tino Britty J</a><br/>(Placement Representative)
               </p>
             </footer>
           </main>
