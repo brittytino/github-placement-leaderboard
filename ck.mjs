@@ -1,10 +1,11 @@
 #!/usr/bin/env node
+import { spawnSync } from 'node:child_process'
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { LOGIN, ROOT, SLUG, detectRepo, loadChallenges, loadConfig, loadParticipants, readJSON, score, submissionDates } from './cli/core.mjs'
-import { LANGUAGES, gradeSubmission } from './cli/runner.mjs'
+import { LOGIN, ROOT, SLUG, completeHistory, detectRepo, loadChallenges, loadConfig, loadParticipants, readJSON, score, submissionDates } from './cli/core.mjs'
+import { LANGUAGES, findSolutions, gradeSubmission } from './cli/runner.mjs'
 import { leaderboardCard, participantCard } from './cli/svg.mjs'
 import { checkOwnership, checkSubmissionFiles, lint } from './cli/validate.mjs'
 
@@ -21,7 +22,7 @@ Running a challenge
   node ck.mjs lint                                              checks your config and challenges
 
 Used by the site build and CI
-  node ck.mjs grade | data | pr
+  node ck.mjs tools | grade | data | pr
 
 Languages: ${Object.keys(LANGUAGES).join(', ')}`
 
@@ -121,6 +122,19 @@ async function gradeMany(jobs) {
   return results
 }
 
+// Package names on Amazon Linux 2023, which Vercel builds on.
+const PACKAGES = { python3: 'python3', go: 'golang', rustc: 'rust', gcc: 'gcc', 'g++': 'gcc-c++', java: 'java-21-amazon-corretto-devel', ruby: 'ruby3.2', php: 'php8.3-cli' }
+
+/** Installs only the languages that submissions actually use. Does nothing where they are already present. */
+function tools() {
+  const needed = new Set(loadParticipants().flatMap(p => p.slugs.flatMap(slug => findSolutions(join(ROOT, 'submissions', p.login, slug)).map(ext => (LANGUAGES[ext].compile ?? LANGUAGES[ext].run)[0]))))
+  const missing = [...needed].filter(tool => PACKAGES[tool] && spawnSync(tool, ['--version']).error)
+  if (!missing.length) return console.log('Every language in use is installed.')
+  if (spawnSync('dnf', ['--version']).error) return console.warn(`! Not installed: ${missing.join(', ')}`)
+  console.log(`Installing ${missing.join(', ')}`)
+  spawnSync('dnf', ['install', '-y', '-q', ...missing.map(tool => PACKAGES[tool])], { stdio: 'inherit' })
+}
+
 /** Runs submitted code. In CI this happens in a job with no write access. */
 async function grade() {
   const challenges = loadChallenges()
@@ -131,6 +145,9 @@ async function grade() {
     slim[key] = { passed, total, language, missing, error }
     if (error) console.warn(`! ${key}: ${error.split('\n')[0]}`)
   }
+  // On a server, a missing language would quietly turn good solutions into zeros. Keep the last good site instead.
+  const unavailable = [...new Set(Object.values(full).map(r => r.unavailable).filter(Boolean))]
+  if (unavailable.length && process.env.CI) fail(`This machine cannot grade every submission. Missing: ${unavailable.join(', ')}`)
   mkdirSync(OUT, { recursive: true })
   writeJSON(join(OUT, 'results.json'), slim)
   console.log(`Graded ${jobs.length} submissions`)
@@ -143,6 +160,7 @@ function data() {
   const participants = loadParticipants()
   const resultsPath = join(OUT, 'results.json')
   if (!existsSync(resultsPath)) fail('No results yet. Run: node ck.mjs grade')
+  completeHistory()
   const { dates, complete } = submissionDates()
   if (!complete) console.warn('! Full git history is not available, so deadlines and first-solve bonuses are not applied.')
   const board = score({ config, challenges, participants, results: readJSON(resultsPath), dates })
@@ -207,7 +225,7 @@ async function pr(_, { files: listPath }) {
   report(`## Results\n\n| Challenge | Status | Details |\n| --- | --- | --- |\n${rows.join('\n')}\n\nRun the same check locally: \`node ck.mjs test ${login} ${jobs[0].challenge.slug}\``)
 }
 
-const commands = { join: join_, start, test, init, new: create, lint: runLint, grade, data, pr }
+const commands = { join: join_, start, test, init, new: create, lint: runLint, tools, grade, data, pr }
 try {
   const string = { type: 'string' }
   const { values, positionals: [command, ...rest] } = parseArgs({

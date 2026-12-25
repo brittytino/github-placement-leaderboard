@@ -87,14 +87,14 @@ export async function gradeSubmission(dir, challenge, { timeout = TIMEOUT } = {}
     if (language.compile) {
       const built = await execute(language.compile, { cwd: work, timeout: COMPILE_TIMEOUT })
       if (built.status !== 'ok') {
-        const why = built.status === 'no runtime' ? `${language.compile[0]} is not installed` : `Compile failed: ${built.stderr.slice(0, 2000)}`
-        return { ...base, language: language.name, error: why }
+        if (built.status === 'no runtime') return { ...base, language: language.name, unavailable: language.compile[0], error: `${language.compile[0]} is not installed` }
+        return { ...base, language: language.name, error: `Compile failed: ${built.stderr.slice(0, 2000)}` }
       }
     }
     const cases = []
     for (const test of challenge.tests) {
       const out = await execute(language.run, { cwd: work, input: test.input, timeout })
-      if (out.status === 'no runtime') return { ...base, language: language.name, error: `${language.run[0]} is not installed` }
+      if (out.status === 'no runtime') return { ...base, language: language.name, unavailable: language.run[0], error: `${language.run[0]} is not installed` }
       const pass = out.status === 'ok' && normalize(out.stdout) === normalize(test.expected)
       cases.push({ name: test.name, pass, status: out.status, input: test.input, expected: test.expected, actual: out.stdout.slice(0, 2000), stderr: out.stderr.slice(0, 2000) })
     }

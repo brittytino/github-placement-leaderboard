@@ -31,6 +31,14 @@ You can do all of this in the browser.
 
 GitHub asks you to approve the first workflow run from each new contributor. You can change that under **Settings → Actions → General**.
 
+### Or host it on Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbrittytino%2Fgithub-placement-leaderboard)
+
+Import the repo as a new project and keep the default settings. There are no environment variables to add, and you can skip the GitHub Pages step above.
+
+On Vercel, grading happens inside the build, so do not store secrets in that project, and review submissions before you merge them.
+
 ## Write a challenge
 
 ```sh
@@ -84,7 +92,7 @@ Scores are never stored. Each deploy works them out again from the submissions a
 
 ### Security
 
-Submissions are other people's code, so they only run in jobs with a read-only token and no secrets, with a time limit. Scoring happens in a separate job that never runs submissions and caps every result at the challenge's maximum.
+Submissions are other people's code. On GitHub they only run in jobs with a read-only token and no secrets, with a time limit, and scoring happens in a separate job that never runs submissions and caps every result at the challenge's maximum.
 
 This is not a cheat-proof exam system. Tests and other people's solutions are public, and a determined participant could write code that fools the grader. Review submissions before merging if prizes are at stake.
 
@@ -98,7 +106,7 @@ npm run dev        # http://localhost:3000
 npm test
 ```
 
-`npm run build` writes a static site to `out/`, which any host can serve. Deadlines and first-solve bonuses need full git history, and some hosts only fetch recent commits.
+`npm run build` writes a static site to `out/`, which any host can serve. Deadlines and first-solve bonuses need full git history. GitHub Pages and Vercel are handled for you; other hosts may only fetch recent commits.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to help out. New challenges and languages are good first contributions.
 

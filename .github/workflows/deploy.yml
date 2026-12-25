@@ -1,5 +1,6 @@
-name: Deploy
+name: Deploy to GitHub Pages
 
+# Skips itself unless GitHub Pages is turned on, so repos hosted elsewhere stay quiet.
 on:
   push:
     branches: [main]
@@ -15,6 +16,7 @@ concurrency:
 jobs:
   # Submitted code runs here and nowhere else. This job can read the repo but cannot change anything.
   grade:
+    if: github.event.repository.has_pages
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -53,8 +55,6 @@ jobs:
           path: .ck
       - uses: actions/configure-pages@v5
         id: pages
-      - if: failure() && steps.pages.outcome == 'failure'
-        run: echo "::error title=Turn on GitHub Pages::Open Settings > Pages, set Source to GitHub Actions, then run this workflow again."
       - run: npm ci
       - run: npm run build:site
         env:

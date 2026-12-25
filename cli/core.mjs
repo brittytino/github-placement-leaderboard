@@ -80,6 +80,18 @@ export function loadParticipants(root = ROOT) {
 export const opensAt = date => (date ? Date.parse(date.length === 10 ? `${date}T00:00:00Z` : date) : -Infinity)
 export const dueAt = date => (date ? Date.parse(date.length === 10 ? `${date}T23:59:59.999Z` : date) : Infinity)
 
+/** Vercel clones only recent commits. The repo is public, so fetch the rest to get real submission dates. */
+export function completeHistory(root = ROOT, env = process.env) {
+  if (!env.VERCEL || env.VERCEL_GIT_PROVIDER !== 'github') return
+  const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+  try {
+    if (git(['rev-parse', '--is-shallow-repository']).trim() !== 'true') return
+    git(['fetch', '--quiet', '--unshallow', `https://github.com/${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}.git`, env.VERCEL_GIT_COMMIT_SHA])
+  } catch (error) {
+    console.warn(`! Could not fetch full git history: ${error.message.split('\n')[0]}`)
+  }
+}
+
 /** When each submission folder first landed in git. Empty when history is shallow, because dates would be wrong. */
 export function submissionDates(root = ROOT) {
   const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] })
@@ -103,7 +115,8 @@ export function submissionDates(root = ROOT) {
 }
 
 export function detectRepo(config, root = ROOT) {
-  let slug = config.repo || process.env.GITHUB_REPOSITORY || ''
+  const { GITHUB_REPOSITORY, VERCEL_GIT_REPO_OWNER, VERCEL_GIT_REPO_SLUG } = process.env
+  let slug = config.repo || GITHUB_REPOSITORY || (VERCEL_GIT_REPO_OWNER && `${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}`) || ''
   if (!slug) {
     try {
       const url = execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })

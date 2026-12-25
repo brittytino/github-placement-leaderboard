@@ -28,7 +28,7 @@ interface Site {
 
 export const site: Site = JSON.parse(readFileSync(join(process.cwd(), '.ck/site.json'), 'utf8'))
 export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
-export const siteUrl = (process.env.SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
+export const siteUrl = (process.env.SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')).replace(/\/$/, '')
 
 export const teamName = (id: string | null) => site.teams.find(t => t.id === id)?.name ?? null
 export const codeUrl = (login: string, slug: string) => `${site.repo.url}/tree/${site.repo.branch}/submissions/${login}/${slug}`

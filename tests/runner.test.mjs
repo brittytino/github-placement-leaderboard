@@ -99,3 +99,11 @@ test('trailing whitespace is ignored, everything else counts', () => {
   assert.equal(normalize('a  \r\nb\n\n'), 'a\nb')
   assert.notEqual(normalize(' a'), normalize('a'))
 })
+
+test('a missing language is reported as unavailable, not as a wrong answer', async t => {
+  const path = process.env.PATH
+  t.after(() => { process.env.PATH = path })
+  process.env.PATH = '/nowhere'
+  assert.equal((await grade(t, { 'solution.go': programs.go })).unavailable, 'go')
+  assert.equal((await grade(t, { 'solution.rb': programs.rb })).unavailable, 'ruby')
+})
