@@ -1,26 +1,8 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  // Allow loading images from GitHub avatars
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'avatars.githubusercontent.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'github.com',
-      },
-    ],
-  },
-  // Environment variables exposed to the browser
-  env: {
-    NEXT_PUBLIC_GITHUB_OWNER: process.env.NEXT_PUBLIC_GITHUB_OWNER ?? 'brittytino',
-    NEXT_PUBLIC_GITHUB_REPO:  process.env.NEXT_PUBLIC_GITHUB_REPO  ?? 'placement-readiness',
-  },
-  outputFileTracingIncludes: {
-    '/**/*': ['./*.json', './students/**/*', './activities/**/*'],
-  },
+export default {
+  output: 'export',
+  trailingSlash: true,
+  // GitHub Pages serves project sites from /repo-name. The deploy workflow sets this.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
+  images: { unoptimized: true },
 }
-
-export default nextConfig

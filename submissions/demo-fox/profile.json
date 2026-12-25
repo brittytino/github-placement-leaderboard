@@ -1,0 +1,12 @@
+{
+  "name": "Finn Fox",
+  "bio": "Here for the first-solve bonus.",
+  "team": "harbor",
+  "demo": true,
+  "demoDates": {
+    "01-first-pull-request": "2026-12-01T07:30:00Z",
+    "02-fizzbuzz": "2026-12-01T23:50:00Z",
+    "03-balanced-brackets": "2026-12-06T08:00:00Z",
+    "04-word-count": "2026-12-10T13:25:00Z"
+  }
+}

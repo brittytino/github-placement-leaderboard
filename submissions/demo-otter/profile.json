@@ -1,0 +1,14 @@
+{
+  "name": "Ollie Otter",
+  "bio": "Learning C++ one maze at a time.",
+  "team": "harbor",
+  "demo": true,
+  "demoDates": {
+    "01-first-pull-request": "2026-12-01T08:10:00Z",
+    "02-fizzbuzz": "2026-12-02T09:00:00Z",
+    "03-balanced-brackets": "2026-12-04T18:20:00Z",
+    "04-word-count": "2026-12-08T20:05:00Z",
+    "05-maze-runner": "2026-12-12T21:30:00Z",
+    "06-build-a-tool": "2026-12-18T16:45:00Z"
+  }
+}

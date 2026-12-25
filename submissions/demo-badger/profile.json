@@ -1,0 +1,12 @@
+{
+  "name": "Bea Badger",
+  "bio": "",
+  "team": "summit",
+  "demo": true,
+  "demoDates": {
+    "01-first-pull-request": "2026-12-02T10:00:00Z",
+    "02-fizzbuzz": "2026-12-03T10:00:00Z",
+    "03-balanced-brackets": "2026-12-06T15:30:00Z",
+    "04-word-count": "2026-12-11T18:00:00Z"
+  }
+}

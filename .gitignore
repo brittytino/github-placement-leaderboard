@@ -1,5 +1,12 @@
-.next/
 node_modules/
-.env.local
-.env
+.next/
+out/
+.ck/
+public/api/
+public/cards/
+next-env.d.ts
+*.tsbuildinfo
 *.log
+.env*
+.DS_Store
+__pycache__/

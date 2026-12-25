@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Example",
+    "input": "2\nThe cat saw the dog. The dog ran.\n",
+    "expected": "the 3\ndog 2"
+  },
+  {
+    "name": "Ties are alphabetical",
+    "input": "3\npear apple fig\n",
+    "expected": "apple 1\nfig 1\npear 1"
+  },
+  {
+    "name": "Fewer words than k",
+    "input": "5\nOne one ONE\n",
+    "expected": "one 3"
+  },
+  {
+    "name": "Punctuation and digits",
+    "input": "4\nit's 3am, it's late-late\n",
+    "expected": "it 2\nlate 2\ns 2\nam 1"
+  },
+  {
+    "name": "Several lines",
+    "input": "2\nred blue\nblue green\ngreen blue\n",
+    "expected": "blue 3\ngreen 2"
+  }
+]

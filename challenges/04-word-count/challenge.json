@@ -1,0 +1,12 @@
+{
+  "title": "Word count",
+  "summary": "Find the most common words in a text, with ties in the right order.",
+  "difficulty": "medium",
+  "points": 40,
+  "tags": [
+    "hash maps",
+    "sorting"
+  ],
+  "opens": null,
+  "due": null
+}

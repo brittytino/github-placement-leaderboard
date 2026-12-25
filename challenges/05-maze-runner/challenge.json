@@ -1,0 +1,12 @@
+{
+  "title": "Maze runner",
+  "summary": "Find the shortest way through a grid.",
+  "difficulty": "hard",
+  "points": 60,
+  "tags": [
+    "graphs",
+    "breadth-first search"
+  ],
+  "opens": null,
+  "due": null
+}

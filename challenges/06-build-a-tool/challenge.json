@@ -1,0 +1,16 @@
+{
+  "title": "Build a small tool",
+  "summary": "Make something you would use yourself, and explain how it works.",
+  "difficulty": "hard",
+  "points": 80,
+  "tags": [
+    "open-ended",
+    "writing"
+  ],
+  "requires": [
+    "README.md",
+    "DESIGN.md"
+  ],
+  "opens": null,
+  "due": null
+}

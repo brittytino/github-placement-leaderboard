@@ -1,0 +1,14 @@
+{
+  "title": "Your first pull request",
+  "summary": "Introduce yourself and learn the fork, branch and pull request flow.",
+  "difficulty": "easy",
+  "points": 10,
+  "tags": [
+    "git"
+  ],
+  "requires": [
+    "README.md"
+  ],
+  "opens": null,
+  "due": null
+}

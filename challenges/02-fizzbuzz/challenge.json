@@ -1,0 +1,11 @@
+{
+  "title": "FizzBuzz",
+  "summary": "The classic warm-up. Read a number, print the sequence.",
+  "difficulty": "easy",
+  "points": 20,
+  "tags": [
+    "loops"
+  ],
+  "opens": null,
+  "due": null
+}

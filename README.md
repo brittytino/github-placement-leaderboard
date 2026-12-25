@@ -1,107 +1,108 @@
-# Placement Readiness Portal
+# ChallengeKit
 
-> **GitHub Description:** A fully transparent, GitHub-driven leaderboard and submission portal for the 25MX Cohort (MCA Department, PSG College of Technology). No database, no logins.
-> **GitHub Topics:** `nextjs`, `tailwindcss`, `github-actions`, `education`, `leaderboard`, `markdown-driven`, `placement-readiness`
+Run a coding challenge for your club, class, bootcamp or team from one GitHub repo. People submit with pull requests, tests grade them in 11 languages, and the leaderboard publishes itself to GitHub Pages.
 
-**25MX Cohort — MCA Department, PSG College of Technology**  
-*Placement Rep: Tino Britty J*
+There is no server, database or sign-up to manage, and public repos can run it for free.
 
-A fully transparent, GitHub-driven leaderboard and submission portal. No database, no logins. Everything is driven by PRs and Markdown files.  
-> Students fork → work in their own folder → open PR → owner merges → leaderboard updates automatically.
+![The home page, with the challenge list and the top five participants](docs/home.png)
 
-📊 **Live Site:** [class.psgmx.tech](https://class.psgmx.tech/)  
-📖 **How to contribute:** [HOW_TO_CONTRIBUTE.md](./HOW_TO_CONTRIBUTE.md)  
+## What you get
 
-> [!WARNING]
-> **Strict Rule:** You must ONLY work inside the `activities/` folder. Do not edit, modify, or delete any other files or folders in this repository. Any pull requests that touch other files will be automatically rejected.
+- **Auto-graded pull requests.** Each submission runs against your tests. The author sees which tests failed and can run the same ones locally.
+- **A leaderboard site.** Search, team standings, a page per participant, light and dark themes, and a phone layout.
+- **Identity without accounts.** Everyone's work lives in `submissions/<github-username>/`, and the check rejects changes to anyone else's folder.
+- **Fair scoring.** Partial credit, due dates, late penalties and a bonus for the first solve, all set in one file.
+- **Cards to share.** Every participant gets an image of their rank for their GitHub profile.
+- **Six starter challenges**, from a first pull request to a pathfinding problem.
 
----
+![The leaderboard, showing who solved which challenge](docs/leaderboard.png)
 
-## Leaderboard (auto-updated after every merge)
+## Start your own
 
-<!-- LEADERBOARD:START -->
-| Rank | Student | Roll No | Score | Attendance |
-|------|---------|---------|-------|-----------|
-| 🥇 1 | SABARISH P | 25mx343 | 110 | 4/4 (100%) |
-| 🥈 2 | Keerthanaa J | 25mx323 | 50 | 2/4 (50%) |
-| 🥉 3 | R.G.A.Sakthivel Mallaiah | 25mx217 | 50 | 2/4 (50%) |
-| 4 | KASBIYA M | 25mx322 | 50 | 2/4 (50%) |
-| 5 | POORANI R | 25mx338 | 50 | 2/4 (50%) |
-| 6 | VISHNUVARDANI K S | 25mx359 | 50 | 2/4 (50%) |
-| 7 | Krishna Priya | 25mx115 | 50 | 2/4 (50%) |
-| 8 | Deepa M | 25mx309 | 50 | 2/4 (50%) |
-| 9 | BARATHVIKRAMAN S K | 25mx103 | 50 | 2/4 (50%) |
-| 10 | Shanmugappriya K | 25mx223 | 48 | 2/4 (50%) |
+You can do all of this in the browser.
 
-**🏆 Top Team:** Team 6 (avg: 12.3 pts)
-**Today's submissions:** 1/123 students submitted on 2026-07-21 · **Last updated:** 2026-12-25
-<!-- LEADERBOARD:END -->
+1. Copy this repo to your account: choose **Use this template** if you see it, otherwise **Fork**. In a fork, open the **Actions** tab and enable workflows.
+2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Go to **Actions → Set up my challenge → Run workflow** and enter a name. This removes the demo participants and publishes your site.
+4. Share the link to your site's **Join** page.
 
----
+GitHub asks you to approve the first workflow run from each new contributor. You can change that under **Settings → Actions → General**.
 
-## 🤖 How the Automation Works
+## Write a challenge
 
-This portal is designed to run completely autonomously using GitHub Actions. Here is the full lifecycle of a student's submission:
-
-1. **Pull Request Validation** (`validate-pr.yml`):
-   When a student opens a PR, a GitHub Action runs `validate-submission.mjs`. It strictly verifies that the student *only* edited their designated `activities/YYYY-MM-DD/<roll-number>` folder and that they included all required files (e.g., `README.md`, `reflection.md`, `prompts.md`).
-2. **Auto-Merge**:
-   If the validation checks pass successfully, the GitHub Action bot automatically approves the pull request and squash-merges it into the `main` branch. No manual review is required from maintainers.
-3. **Recalculate & Leaderboard Update** (`on-merge.yml`):
-   Immediately after the PR is auto-merged, another action is triggered. It runs the automated scoring system, updates the underlying JSON databases, and regenerates the leaderboard in this README.
-4. **Vercel Auto-Deploy**:
-   Finally, the action commits the updated scores back to the repository and triggers a Vercel deploy hook, ensuring the [live dashboard](https://class.psgmx.tech/) reflects the newest submissions instantly.
-
----
-
-## Automated Scoring System
-
-The portal uses an automated bot (`scripts/recalculate-scores.mjs`) to assign scores for each day's submission. The maximum score for standard days is **30 points**, but **Day 1 and Day 2** have a max of **25 points** (Prompting is disabled).
-
-Here is exactly how the daily marks are calculated:
-
-- **Submission (`+10 pts`)**: Automatically given if you created your folder and pushed code.
-- **Documentation (`+0 to +5 pts`)**: An automated heuristic checks your main deliverable file (e.g., `profile.md` for Day 1, or `README.md` for other days). If any `.md` file in your folder has markdown headers (`#`) and more than 80 characters of meaningful content, you get 5 points. If your markdown files are missing, mostly empty, or just copy-pasted templates, you get 0 points.
-- **Quality (`+5 pts`)**: Given by default (until manual review).
-- **Reflection (`+5 pts`)**: Given by default (until manual review).
-- **Prompting (`+5 pts`)**: 0 points on Day 1 & Day 2 (disabled). Otherwise, given by default (until manual review).
-
-> [!TIP]
-> If you received `20 points` instead of `25 points`, your Markdown file (`profile.md` or `README.md`) failed the documentation check! Make sure you are writing actual content, using markdown headers, and avoiding blank templates.
-
----
-
-## Repository Structure
-
-```
-placement-readiness/
-├── activities/                   ← One folder per day, containing student submissions. YOU ONLY WORK HERE.
-├── app/                          ← Next.js 14 App Router routes (deployed to Vercel)
-├── components/                   ← React UI components
-├── lib/                          ← Data loading logic (data.ts)
-├── data/                         ← The single source of truth for the portal
-│   ├── roster.json               ← Master student list
-│   ├── scoreboard.json           ← All student scores
-│   ├── attendance.json           ← Per-day attendance
-│   └── teams.json                ← Team roster + rollups
-├── scripts/                      ← Node scripts run by GitHub Actions
-└── .github/workflows/            ← validate-pr.yml, on-merge.yml
+```sh
+node ck.mjs new 07-sum-it-up --title "Sum it up" --points 20
 ```
 
----
+This creates a folder with everything a challenge needs:
 
-## Local Development
+| File | What it is for |
+| --- | --- |
+| `challenge.json` | Title, summary, points, difficulty, tags, and optional `opens` and `due` dates |
+| `README.md` | The task, shown on the site and on GitHub |
+| `tests.json` | A list of tests, each with a `name`, the `input` sent to the program, and the `expected` output |
+| `starter/` | Optional files that participants begin with |
 
-If you want to run the portal locally:
+For work that tests cannot judge, leave out `tests.json` and list the files you expect, such as `"requires": ["README.md"]`. It earns full points once you merge it, so your review is the grade.
 
-1. Clone the repository
-2. Install dependencies: `npm install`
-3. Run the development server: `npm run dev`
-4. Open [http://localhost:3000](http://localhost:3000)
+Dates look like `2027-01-31` and use UTC. A due date includes that whole day. Everything in a public repo is visible, including tests and challenges that have not opened yet.
 
-## Quick Links
+Run `node ck.mjs lint` to check your work.
 
-- 🔴 **Students who haven't submitted today** — check the [live dashboard](https://class.psgmx.tech/)
-- 📋 [Full Leaderboard](https://class.psgmx.tech/leaderboard)
-- 👥 [Team Standings](https://class.psgmx.tech/teams)
-- 📅 [Activity Timeline](https://class.psgmx.tech/activities)
+## Settings
+
+Everything is in [`challenge.config.json`](challenge.config.json).
+
+| Setting | What it does |
+| --- | --- |
+| `title`, `tagline` | Shown on the site |
+| `accent` | Highlight color. Pick a light one, since it sits on dark green |
+| `scoring.latePenalty` | Share of points lost after the due date, from `0` to `1` |
+| `scoring.firstSolveBonus` | Extra points for the first person to fully solve a challenge |
+| `teams` | A list of `id` and `name`. Use `[]` for no teams |
+| `repo`, `branch` | The repo is detected for you. Set `repo` to `owner/name` to override it |
+
+**Auto-merge** is off by default. To merge passing submissions without review, add a repository variable called `AUTO_MERGE` with the value `true` under **Settings → Secrets and variables → Actions → Variables**. It only merges pull requests that stay inside the author's own folder.
+
+## Languages
+
+Python, JavaScript, TypeScript, Go, Rust, C, C++, Java, Ruby, PHP and Bash. A solution is one file named `solution.py`, `solution.go` and so on. It reads standard input and prints its answer. Each test has 10 seconds.
+
+To add a language, add a line to `LANGUAGES` in [`cli/runner.mjs`](cli/runner.mjs).
+
+## How it works
+
+```text
+pull request ──► check.yml    checks ownership, runs the tests, read-only token
+     merge   ──► deploy.yml   grade ─► score ─► build ─► GitHub Pages
+```
+
+Scores are never stored. Each deploy works them out again from the submissions and git history, so fixing a test corrects everyone's score.
+
+### Security
+
+Submissions are other people's code, so they only run in jobs with a read-only token and no secrets, with a time limit. Scoring happens in a separate job that never runs submissions and caps every result at the challenge's maximum.
+
+This is not a cheat-proof exam system. Tests and other people's solutions are public, and a determined participant could write code that fools the grader. Review submissions before merging if prizes are at stake.
+
+## Work on ChallengeKit
+
+You need Node.js 22.18 or newer.
+
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm test
+```
+
+`npm run build` writes a static site to `out/`, which any host can serve. Deadlines and first-solve bonuses need full git history, and some hosts only fetch recent commits.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to help out. New challenges and languages are good first contributions.
+
+## Choosing something else
+
+If you hand out private assignments and need grades per student, look at [Classroom 50](https://github.com/foundation50/classroom50), a free replacement for GitHub Classroom. ChallengeKit is for public, shared challenges.
+
+## License
+
+[MIT](LICENSE)

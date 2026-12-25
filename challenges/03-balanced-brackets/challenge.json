@@ -1,0 +1,12 @@
+{
+  "title": "Balanced brackets",
+  "summary": "Decide whether every bracket is closed in the right order.",
+  "difficulty": "easy",
+  "points": 30,
+  "tags": [
+    "stacks",
+    "strings"
+  ],
+  "opens": null,
+  "due": null
+}

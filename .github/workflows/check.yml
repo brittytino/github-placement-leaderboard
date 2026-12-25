@@ -1,0 +1,60 @@
+name: Check pull request
+
+# Runs code from pull requests, so it uses pull_request (never pull_request_target) and a read-only token.
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  submission:
+    name: Grade submission
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Grade
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_ROLE: ${{ github.event.pull_request.author_association }}
+        # HEAD is the merge commit, so its first parent is the target branch.
+        run: |
+          git diff --no-renames --name-only -z HEAD^1 HEAD > "$RUNNER_TEMP/files"
+          node ck.mjs pr --files "$RUNNER_TEMP/files"
+
+  project:
+    name: Tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Did anything besides submissions change?
+        id: scope
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- . ':!submissions'; then echo "project=false"; else echo "project=true"; fi >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.scope.outputs.project == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.scope.outputs.project == 'true'
+        run: npm ci
+      - if: steps.scope.outputs.project == 'true'
+        run: npm test
+      - if: steps.scope.outputs.project == 'true'
+        run: npm run build
+      - if: steps.scope.outputs.project == 'true'
+        run: npm run typecheck

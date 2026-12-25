@@ -1,0 +1,11 @@
+{
+  "name": "Rory Raven",
+  "bio": "Will write it in Bash if possible.",
+  "team": "north",
+  "demo": true,
+  "demoDates": {
+    "01-first-pull-request": "2026-12-02T14:00:00Z",
+    "02-fizzbuzz": "2026-12-04T19:00:00Z",
+    "03-balanced-brackets": "2026-12-09T07:50:00Z"
+  }
+}

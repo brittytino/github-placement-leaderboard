@@ -1,0 +1,16 @@
+{
+  "title": "ChallengeKit",
+  "tagline": "Six challenges, any language, one shared leaderboard. Merge a pull request to get on the board.",
+  "repo": "",
+  "branch": "main",
+  "accent": "#d5f13c",
+  "scoring": {
+    "latePenalty": 0.5,
+    "firstSolveBonus": 5
+  },
+  "teams": [
+    { "id": "north", "name": "North Pier" },
+    { "id": "harbor", "name": "Harbor Lights" },
+    { "id": "summit", "name": "Summit Club" }
+  ]
+}

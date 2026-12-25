@@ -1,0 +1,13 @@
+{
+  "name": "Luna Lynx",
+  "bio": "Python by day, puzzles by night.",
+  "team": "summit",
+  "demo": true,
+  "demoDates": {
+    "01-first-pull-request": "2026-12-01T07:45:00Z",
+    "02-fizzbuzz": "2026-12-02T08:30:00Z",
+    "03-balanced-brackets": "2026-12-05T10:00:00Z",
+    "04-word-count": "2026-12-07T19:15:00Z",
+    "05-maze-runner": "2026-12-13T11:20:00Z"
+  }
+}

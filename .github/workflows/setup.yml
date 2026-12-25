@@ -1,0 +1,40 @@
+name: Set up my challenge
+
+# Run this once from the Actions tab after creating your repo from the template.
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Name of your challenge
+        required: true
+      tagline:
+        description: One sentence about it
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          TITLE: ${{ inputs.title }}
+          TAGLINE: ${{ inputs.tagline }}
+        run: node ck.mjs init --title="$TITLE" --tagline="$TAGLINE"
+      - name: Save and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A challenge.config.json submissions
+          git diff --cached --quiet || git commit -m "Set up challenge"
+          git push
+          # Pushes made with the built-in token do not start other workflows, so start the deploy here.
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
