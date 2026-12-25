@@ -1,9 +1,9 @@
 {
   "title": "ChallengeKit",
-  "tagline": "Six challenges, any language, one shared leaderboard. Merge a pull request to get on the board.",
+  "tagline": "Twelve coding challenges. Solve them right here, in your language, and watch your tower grow.",
   "repo": "",
   "branch": "main",
-  "accent": "#d5f13c",
+  "accent": "#ffc52e",
   "scoring": {
     "latePenalty": 0.5,
     "firstSolveBonus": 5

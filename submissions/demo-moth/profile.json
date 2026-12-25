@@ -4,7 +4,9 @@
   "team": "harbor",
   "demo": true,
   "demoDates": {
-    "01-first-pull-request": "2026-12-03T16:00:00Z",
-    "02-fizzbuzz": "2026-12-07T16:00:00Z"
+    "01-first-pull-request": "2026-12-04T15:49:00Z",
+    "02-fizzbuzz": "2026-12-08T16:56:00Z",
+    "03-roman-numerals": "2026-12-15T17:03:00Z",
+    "04-secret-message": "2026-12-18T18:10:00Z"
   }
 }

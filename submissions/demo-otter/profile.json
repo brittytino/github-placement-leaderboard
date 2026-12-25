@@ -4,11 +4,17 @@
   "team": "harbor",
   "demo": true,
   "demoDates": {
-    "01-first-pull-request": "2026-12-01T08:10:00Z",
-    "02-fizzbuzz": "2026-12-02T09:00:00Z",
-    "03-balanced-brackets": "2026-12-04T18:20:00Z",
-    "04-word-count": "2026-12-08T20:05:00Z",
-    "05-maze-runner": "2026-12-12T21:30:00Z",
-    "06-build-a-tool": "2026-12-18T16:45:00Z"
+    "01-first-pull-request": "2026-12-02T09:07:00Z",
+    "02-fizzbuzz": "2026-12-03T10:14:00Z",
+    "03-roman-numerals": "2026-12-04T11:21:00Z",
+    "04-secret-message": "2026-12-05T12:28:00Z",
+    "05-balanced-brackets": "2026-12-06T13:35:00Z",
+    "06-word-count": "2026-12-09T14:42:00Z",
+    "07-exact-change": "2026-12-11T15:49:00Z",
+    "08-meeting-rooms": "2026-12-13T16:56:00Z",
+    "10-maze-runner": "2026-12-15T18:10:00Z",
+    "09-game-of-life": "2026-12-17T17:03:00Z",
+    "11-sudoku": "2026-12-20T19:17:00Z",
+    "12-build-a-tool": "2026-12-22T08:24:00Z"
   }
 }

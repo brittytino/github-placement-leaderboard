@@ -4,7 +4,8 @@ import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, test } from 'node:test'
-import { LANGUAGES, gradeSubmission, normalize } from '../cli/runner.mjs'
+import { LANGUAGES, gradeSubmission } from '../cli/runner.mjs'
+import { normalize } from '../cli/shared.mjs'
 
 const sum = { requires: [], tests: [{ name: 'a', input: '1 2\n', expected: '3' }, { name: 'b', input: '10 -4\n', expected: '6\n' }] }
 

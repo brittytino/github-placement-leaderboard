@@ -4,6 +4,7 @@ out/
 .ck/
 public/api/
 public/cards/
+public/python/
 next-env.d.ts
 *.tsbuildinfo
 *.log

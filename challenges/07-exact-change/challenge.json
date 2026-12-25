@@ -1,0 +1,11 @@
+{
+  "title": "Exact change",
+  "summary": "Pay an exact amount with as few coins as possible.",
+  "difficulty": "medium",
+  "points": 50,
+  "tags": [
+    "dynamic programming"
+  ],
+  "opens": null,
+  "due": null
+}

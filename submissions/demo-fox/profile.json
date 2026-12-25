@@ -4,9 +4,12 @@
   "team": "harbor",
   "demo": true,
   "demoDates": {
-    "01-first-pull-request": "2026-12-01T07:30:00Z",
-    "02-fizzbuzz": "2026-12-01T23:50:00Z",
-    "03-balanced-brackets": "2026-12-06T08:00:00Z",
-    "04-word-count": "2026-12-10T13:25:00Z"
+    "01-first-pull-request": "2026-12-01T18:58:00Z",
+    "02-fizzbuzz": "2026-12-02T19:05:00Z",
+    "04-secret-message": "2026-12-03T09:19:00Z",
+    "05-balanced-brackets": "2026-12-07T10:26:00Z",
+    "06-word-count": "2026-12-08T11:33:00Z",
+    "08-meeting-rooms": "2026-12-09T13:47:00Z",
+    "07-exact-change": "2026-12-10T12:40:00Z"
   }
 }

@@ -38,6 +38,7 @@ function check(t, files, { link } = {}) {
 const profile = '{"name":"Octo"}'
 
 test('a normal submission passes', t => assert.deepEqual(check(t, { 'profile.json': profile, '01-one/solution.py': '1' }), []))
+test('a profile is optional', t => assert.deepEqual(check(t, { '01-one/solution.py': '1' }), []))
 test('leaving is allowed', t => assert.deepEqual(check(t, {}), []))
 test('participants cannot mark themselves as demo to fake dates', t => {
   assert.equal(check(t, { 'profile.json': '{"name":"x","demo":true}' }).length, 1)
@@ -45,7 +46,6 @@ test('participants cannot mark themselves as demo to fake dates', t => {
 test('bad profiles are explained', t => {
   assert.match(check(t, { 'profile.json': '{oops' })[0], /Cannot read/)
   assert.match(check(t, { 'profile.json': '{"team":"z"}' })[0], /unknown team/)
-  assert.match(check(t, { '01-one/solution.py': '1' })[0], /profile.json is missing/)
 })
 test('unknown, unopened and misplaced work is rejected', t => {
   assert.match(check(t, { 'profile.json': profile, '09-nope/a': '1' })[0], /not a challenge/)

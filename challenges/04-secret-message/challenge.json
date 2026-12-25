@@ -1,0 +1,12 @@
+{
+  "title": "Secret message",
+  "summary": "Decode a note where every letter has been shifted.",
+  "difficulty": "easy",
+  "points": 30,
+  "tags": [
+    "strings",
+    "ciphers"
+  ],
+  "opens": null,
+  "due": null
+}

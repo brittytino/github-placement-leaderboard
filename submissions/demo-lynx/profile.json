@@ -4,10 +4,16 @@
   "team": "summit",
   "demo": true,
   "demoDates": {
-    "01-first-pull-request": "2026-12-01T07:45:00Z",
-    "02-fizzbuzz": "2026-12-02T08:30:00Z",
-    "03-balanced-brackets": "2026-12-05T10:00:00Z",
-    "04-word-count": "2026-12-07T19:15:00Z",
-    "05-maze-runner": "2026-12-13T11:20:00Z"
+    "01-first-pull-request": "2026-12-02T12:24:00Z",
+    "02-fizzbuzz": "2026-12-03T13:31:00Z",
+    "03-roman-numerals": "2026-12-03T14:38:00Z",
+    "05-balanced-brackets": "2026-12-05T16:52:00Z",
+    "04-secret-message": "2026-12-06T15:45:00Z",
+    "06-word-count": "2026-12-08T17:59:00Z",
+    "07-exact-change": "2026-12-10T18:06:00Z",
+    "09-game-of-life": "2026-12-14T08:20:00Z",
+    "10-maze-runner": "2026-12-16T09:27:00Z",
+    "11-sudoku": "2026-12-19T10:34:00Z",
+    "08-meeting-rooms": "2026-12-21T19:13:00Z"
   }
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Avatar from '@/components/Avatar'
-import { site } from '@/lib/site'
+import { Count } from '@/components/Motion'
+import { colorFor, site } from '@/lib/site'
 
 export const metadata: Metadata = { title: 'Teams' }
 
@@ -14,9 +15,10 @@ export default function Teams() {
         <ol className="teams">
           {site.teams.map(t => (
             <li key={t.id}>
-              <span className="rank">{t.rank}</span>
+              <span className="place">{t.rank}</span>
               <div>
                 <h2>{t.name}</h2>
+                <div className="track" aria-hidden="true">{site.challenges.map(c => { const sum = site.participants.filter(p => p.team === t.id).reduce((n, p) => n + (p.entries.find(e => e.slug === c.slug)?.points ?? 0), 0); return sum > 0 && <i key={c.slug} title={c.title} style={{ '--c': colorFor(c.slug), width: `${(sum / Math.max(1, t.members.length) / Math.max(1, site.teams[0].average)) * 100}%` } as React.CSSProperties} /> })}</div>
                 <ul className="members">
                   {t.members.map(login => {
                     const p = site.participants.find(x => x.login === login)!
@@ -25,7 +27,7 @@ export default function Teams() {
                   {!t.members.length && <li className="help">No members yet</li>}
                 </ul>
               </div>
-              <p className="worth"><b>{t.average}</b> average<small>{t.points} in total</small></p>
+              <p className="worth"><b><Count value={Math.round(t.average)} /></b> average<small>{t.points} in total</small></p>
             </li>
           ))}
         </ol>

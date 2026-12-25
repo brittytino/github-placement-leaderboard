@@ -25,7 +25,8 @@ export function checkOwnership(files, author) {
 }
 
 export function checkProfile(path, config) {
-  if (!existsSync(path)) return ['profile.json is missing. Create it with: node ck.mjs join <your-github-username>']
+  // Optional, so someone can submit a first solution straight from the site.
+  if (!existsSync(path)) return []
   let profile
   try { profile = readJSON(path) } catch (error) { return [error.message] }
   if (!profile || typeof profile !== 'object' || Array.isArray(profile)) return ['profile.json must be a JSON object']
@@ -72,7 +73,7 @@ const isDate = value => value == null || (typeof value === 'string' && /^\d{4}-\
 /** Catches organizer mistakes before they break the site. */
 export function lint({ config, challenges, participants }) {
   const errors = []
-  if (!/^#[0-9a-f]{6}$/i.test(config.accent)) errors.push('challenge.config.json: accent must be a color such as #d5f13c')
+  if (!/^#[0-9a-f]{6}$/i.test(config.accent)) errors.push('challenge.config.json: accent must be a color such as #ffc52e')
   if (config.repo && !/^[\w.-]+\/[\w.-]+$/.test(config.repo)) errors.push('challenge.config.json: repo must look like owner/name')
   const { latePenalty, firstSolveBonus } = config.scoring
   if (!(latePenalty >= 0 && latePenalty <= 1)) errors.push('challenge.config.json: latePenalty must be between 0 and 1')

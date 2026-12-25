@@ -1,0 +1,12 @@
+{
+  "title": "Game of Life",
+  "summary": "Simulate a tiny world where cells live, die and are born.",
+  "difficulty": "medium",
+  "points": 60,
+  "tags": [
+    "simulation",
+    "grids"
+  ],
+  "opens": null,
+  "due": null
+}

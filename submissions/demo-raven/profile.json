@@ -4,8 +4,10 @@
   "team": "north",
   "demo": true,
   "demoDates": {
-    "01-first-pull-request": "2026-12-02T14:00:00Z",
-    "02-fizzbuzz": "2026-12-04T19:00:00Z",
-    "03-balanced-brackets": "2026-12-09T07:50:00Z"
+    "01-first-pull-request": "2026-12-03T12:32:00Z",
+    "02-fizzbuzz": "2026-12-05T13:39:00Z",
+    "05-balanced-brackets": "2026-12-10T16:00:00Z",
+    "03-roman-numerals": "2026-12-11T14:46:00Z",
+    "10-maze-runner": "2026-12-22T09:35:00Z"
   }
 }

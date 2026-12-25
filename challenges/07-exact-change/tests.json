@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Example",
+    "input": "6\n1 3 4\n",
+    "expected": "2"
+  },
+  {
+    "name": "Nothing to pay",
+    "input": "0\n5\n",
+    "expected": "0"
+  },
+  {
+    "name": "Cannot be done",
+    "input": "7\n2 4\n",
+    "expected": "-1"
+  },
+  {
+    "name": "Everyday coins",
+    "input": "288\n1 2 5 10 20 50 100 200\n",
+    "expected": "7"
+  },
+  {
+    "name": "Large amount",
+    "input": "9999\n7 83 186 408 419\n",
+    "expected": "27"
+  }
+]

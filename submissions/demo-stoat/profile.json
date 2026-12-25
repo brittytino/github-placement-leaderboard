@@ -1,0 +1,12 @@
+{
+  "name": "Sana Stoat",
+  "bio": "",
+  "team": "summit",
+  "demo": true,
+  "demoDates": {
+    "01-first-pull-request": "2026-12-06T18:06:00Z",
+    "02-fizzbuzz": "2026-12-07T19:13:00Z",
+    "04-secret-message": "2026-12-11T09:27:00Z",
+    "06-word-count": "2026-12-19T11:41:00Z"
+  }
+}

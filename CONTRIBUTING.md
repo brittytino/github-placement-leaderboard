@@ -4,7 +4,7 @@ There are two ways to contribute, and they need separate pull requests.
 
 ## Take part in the challenge
 
-Open the site's **Join** page, or run:
+Solve a challenge on the site and submit it from there, or run:
 
 ```sh
 node ck.mjs join <your-github-username>
@@ -18,7 +18,7 @@ Then open a pull request that only changes `submissions/<your-github-username>/`
 
 Good places to start:
 
-- **A new challenge.** Run `node ck.mjs new 07-your-idea`, and include tests for the edge cases you mention in the task.
+- **A new challenge.** Run `node ck.mjs new 13-your-idea`, and include tests for the edge cases you mention in the task.
 - **A new language.** Add it to `LANGUAGES` in `cli/runner.mjs`, plus a program in `tests/runner.test.mjs`.
 - **A bug.** Open an issue with what you did, what you expected and what happened.
 

@@ -1,0 +1,12 @@
+{
+  "title": "Meeting rooms",
+  "summary": "Work out how many rooms a busy day really needs.",
+  "difficulty": "medium",
+  "points": 50,
+  "tags": [
+    "sorting",
+    "intervals"
+  ],
+  "opens": null,
+  "due": null
+}

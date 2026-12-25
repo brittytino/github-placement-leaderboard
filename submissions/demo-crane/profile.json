@@ -1,0 +1,11 @@
+{
+  "name": "Cole Crane",
+  "bio": "",
+  "team": "north",
+  "demo": true,
+  "demoDates": {
+    "01-first-pull-request": "2026-12-09T09:23:00Z",
+    "02-fizzbuzz": "2026-12-13T10:30:00Z",
+    "05-balanced-brackets": "2026-12-20T13:51:00Z"
+  }
+}

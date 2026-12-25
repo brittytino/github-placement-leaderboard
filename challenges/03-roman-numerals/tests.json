@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Example",
+    "input": "2027\n",
+    "expected": "MMXXVII"
+  },
+  {
+    "name": "Smallest",
+    "input": "1\n",
+    "expected": "I"
+  },
+  {
+    "name": "Subtracts",
+    "input": "44\n",
+    "expected": "XLIV"
+  },
+  {
+    "name": "Every pair at once",
+    "input": "1994\n",
+    "expected": "MCMXCIV"
+  },
+  {
+    "name": "Largest",
+    "input": "3999\n",
+    "expected": "MMMCMXCIX"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "title": "Sudoku solver",
+  "summary": "Write the program that solves the puzzle for you.",
+  "difficulty": "hard",
+  "points": 80,
+  "tags": [
+    "backtracking"
+  ],
+  "opens": null,
+  "due": null
+}

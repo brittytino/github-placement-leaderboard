@@ -29,7 +29,7 @@ export function loadConfig(root = ROOT) {
     tagline: '',
     repo: '',
     branch: 'main',
-    accent: '#d5f13c',
+    accent: '#ffc52e',
     ...raw,
     scoring: { latePenalty: 0.5, firstSolveBonus: 0, ...raw.scoring },
     teams: raw.teams ?? [],

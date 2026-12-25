@@ -52,6 +52,6 @@ test('teams rank by average, and empty teams score zero', () => {
 })
 
 test('names are escaped in share cards', () => {
-  const svg = participantCard({ person: { name: '<script>"&', rank: 1, points: 1, solved: 0 }, config, total: 2 })
+  const svg = participantCard({ person: { name: '<script>"&', rank: 1, points: 1, solved: 0, entries: [] }, config, challenges })
   assert.ok(!svg.includes('<script>'))
 })

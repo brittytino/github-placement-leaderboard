@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Example",
+    "input": "3\nPhhw dw qrrq!\n",
+    "expected": "Meet at noon!"
+  },
+  {
+    "name": "No shift",
+    "input": "0\nNothing to hide\n",
+    "expected": "Nothing to hide"
+  },
+  {
+    "name": "Wraps around",
+    "input": "25\nYdaqz, zlzyd, Yy\n",
+    "expected": "Zebra, amaze, Zz"
+  },
+  {
+    "name": "Shift above 26",
+    "input": "731\nUrxqg dqg urxqg 42 wlphv\n",
+    "expected": "Round and round 42 times"
+  }
+]

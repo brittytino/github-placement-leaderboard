@@ -1,21 +1,24 @@
 # ChallengeKit
 
-Run a coding challenge for your club, class, bootcamp or team from one GitHub repo. People submit with pull requests, tests grade them in 11 languages, and the leaderboard publishes itself to GitHub Pages.
+Run a coding challenge for your club, class, bootcamp or team from one GitHub repo. People solve challenges right on the site, submit with a pull request, and watch their tower of blocks grow.
 
 There is no server, database or sign-up to manage, and public repos can run it for free.
 
-![The home page, with the challenge list and the top five participants](docs/home.png)
+![The home page, where every solved challenge is a block on someone's tower](docs/home.png)
 
 ## What you get
 
+- **A playground on every challenge.** Write JavaScript or Python in the browser, run the tests, and submit without installing anything.
 - **Auto-graded pull requests.** Each submission runs against your tests. The author sees which tests failed and can run the same ones locally.
-- **A leaderboard site.** Search, team standings, a page per participant, light and dark themes, and a phone layout.
+- **A race you can replay.** Press play on the leaderboard to watch the ranks change from the first merge to now. Teams, profiles, dark mode and phones are covered too.
 - **Identity without accounts.** Everyone's work lives in `submissions/<github-username>/`, and the check rejects changes to anyone else's folder.
 - **Fair scoring.** Partial credit, due dates, late penalties and a bonus for the first solve, all set in one file.
 - **Cards to share.** Every participant gets an image of their rank for their GitHub profile.
-- **Six starter challenges**, from a first pull request to a pathfinding problem.
+- **Twelve starter challenges**, from FizzBuzz to a Sudoku solver.
 
-![The leaderboard, showing who solved which challenge](docs/leaderboard.png)
+![Replaying the leaderboard as participants overtake each other](docs/race.gif)
+
+![Solving a challenge in the browser](docs/play.png)
 
 ## Start your own
 
@@ -31,7 +34,7 @@ GitHub asks you to approve the first workflow run from each new contributor. You
 ## Write a challenge
 
 ```sh
-node ck.mjs new 07-sum-it-up --title "Sum it up" --points 20
+node ck.mjs new 13-sum-it-up --title "Sum it up" --points 20
 ```
 
 This creates a folder with everything a challenge needs:
@@ -41,7 +44,7 @@ This creates a folder with everything a challenge needs:
 | `challenge.json` | Title, summary, points, difficulty, tags, and optional `opens` and `due` dates |
 | `README.md` | The task, shown on the site and on GitHub |
 | `tests.json` | A list of tests, each with a `name`, the `input` sent to the program, and the `expected` output |
-| `starter/` | Optional files that participants begin with |
+| `starter/` | Optional files that participants begin with, such as `solution.js` |
 
 For work that tests cannot judge, leave out `tests.json` and list the files you expect, such as `"requires": ["README.md"]`. It earns full points once you merge it, so your review is the grade.
 
@@ -56,7 +59,7 @@ Everything is in [`challenge.config.json`](challenge.config.json).
 | Setting | What it does |
 | --- | --- |
 | `title`, `tagline` | Shown on the site |
-| `accent` | Highlight color. Pick a light one, since it sits on dark green |
+| `accent` | Color of the main buttons. Pick a light one, since the text on it is black |
 | `scoring.latePenalty` | Share of points lost after the due date, from `0` to `1` |
 | `scoring.firstSolveBonus` | Extra points for the first person to fully solve a challenge |
 | `teams` | A list of `id` and `name`. Use `[]` for no teams |
@@ -66,7 +69,7 @@ Everything is in [`challenge.config.json`](challenge.config.json).
 
 ## Languages
 
-Python, JavaScript, TypeScript, Go, Rust, C, C++, Java, Ruby, PHP and Bash. A solution is one file named `solution.py`, `solution.go` and so on. It reads standard input and prints its answer. Each test has 10 seconds.
+The playground runs JavaScript and Python. Pull requests can also use TypeScript, Go, Rust, C, C++, Java, Ruby, PHP and Bash. A solution is one file named `solution.py`, `solution.go` and so on. It reads standard input and prints its answer. Each test has 10 seconds.
 
 To add a language, add a line to `LANGUAGES` in [`cli/runner.mjs`](cli/runner.mjs).
 

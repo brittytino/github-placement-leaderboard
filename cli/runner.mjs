@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import { cpSync, existsSync, lstatSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { normalize } from './shared.mjs'
 
 const TIMEOUT = 10_000
 const COMPILE_TIMEOUT = 60_000
@@ -31,9 +32,6 @@ export function findSolutions(dir) {
 
 export const hasSymlink = dir =>
   readdirSync(dir, { recursive: true, withFileTypes: true }).some(entry => entry.isSymbolicLink())
-
-/** Ignore trailing spaces and trailing blank lines, which are never what a challenge is about. */
-export const normalize = text => text.replace(/\r\n/g, '\n').split('\n').map(l => l.trimEnd()).join('\n').trimEnd()
 
 function execute([command, ...args], { cwd, input = '', timeout }) {
   return new Promise(done => {

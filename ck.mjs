@@ -148,15 +148,15 @@ function data() {
   const board = score({ config, challenges, participants, results: readJSON(resultsPath), dates })
   writeJSON(join(OUT, 'site.json'), {
     config, repo: detectRepo(config), generatedAt: new Date().toISOString(),
-    challenges: challenges.map(({ tests, ...c }) => ({ ...c, testCount: tests.length })), ...board,
+    challenges, ...board,
   })
   for (const dir of ['cards', 'api']) {
     rmSync(join(ROOT, 'public', dir), { recursive: true, force: true })
     mkdirSync(join(ROOT, 'public', dir), { recursive: true })
   }
-  for (const person of board.participants) writeFileSync(join(ROOT, 'public/cards', `${person.login}.svg`), participantCard({ person, config, total: challenges.length }))
+  for (const person of board.participants) writeFileSync(join(ROOT, 'public/cards', `${person.login}.svg`), participantCard({ person, config, challenges }))
   // The underscore keeps this from colliding with a participant, since GitHub usernames cannot contain one.
-  writeFileSync(join(ROOT, 'public/cards/_leaderboard.svg'), leaderboardCard({ participants: board.participants, config }))
+  writeFileSync(join(ROOT, 'public/cards/_leaderboard.svg'), leaderboardCard({ participants: board.participants, config, challenges }))
   writeJSON(join(ROOT, 'public/api/leaderboard.json'), {
     title: config.title,
     participants: board.participants.map(({ rank, login, name, team, points, solved }) => ({ rank, login, name, team, points, solved })),
