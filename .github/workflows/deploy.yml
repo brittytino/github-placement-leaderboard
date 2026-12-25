@@ -53,6 +53,8 @@ jobs:
           path: .ck
       - uses: actions/configure-pages@v5
         id: pages
+      - if: failure() && steps.pages.outcome == 'failure'
+        run: echo "::error title=Turn on GitHub Pages::Open Settings > Pages, set Source to GitHub Actions, then run this workflow again."
       - run: npm ci
       - run: npm run build:site
         env:
